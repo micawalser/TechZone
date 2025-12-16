@@ -97,5 +97,41 @@ body {
   html {
     scroll-behavior: smooth;
   }
+
+  /* Select styling for dark mode */
+  .dark select {
+    background-color: rgb(31, 41, 55) !important;
+    color: rgb(243, 244, 246) !important;
+    border-color: rgb(75, 85, 99) !important;
+  }
+
+  .dark select option {
+    background-color: rgb(31, 41, 55) !important;
+    color: rgb(243, 244, 246) !important;
+    padding: 0.5rem;
+  }
+
+  /* Light mode select */
+  select:not(.dark *) {
+    background-color: white !important;
+    color: rgb(17, 24, 39) !important;
+  }
+
+  select:not(.dark *) option {
+    background-color: white !important;
+    color: rgb(17, 24, 39) !important;
+    padding: 0.5rem;
+  }
+
+  /* Ensure select dropdown is visible in dark mode */
+  select option {
+    background: rgb(31, 41, 55);
+    color: rgb(243, 244, 246);
+  }
+
+  :root:not(.dark) select option {
+    background: white;
+    color: rgb(17, 24, 39);
+  }
 }
 

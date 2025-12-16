@@ -62,18 +62,31 @@ export default function OrderList({ onUpdate }: OrderListProps) {
     }
   }
 
+  const getStatusText = (status: string) => {
+    const statusMap: Record<string, string> = {
+      'pending': 'Pendiente',
+      'processing': 'En Proceso',
+      'shipped': 'Enviado',
+      'delivered': 'Entregado',
+      'cancelled': 'Cancelado',
+    }
+    return statusMap[status] || status
+  }
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'delivered':
-        return 'text-green-400'
+        return 'text-green-400 dark:text-green-400'
       case 'cancelled':
-        return 'text-red-400'
+        return 'text-red-400 dark:text-red-400'
       case 'shipped':
-        return 'text-blue-400'
+        return 'text-blue-400 dark:text-blue-400'
       case 'processing':
-        return 'text-yellow-400'
+        return 'text-yellow-500 dark:text-yellow-400'
+      case 'pending':
+        return 'text-orange-400 dark:text-orange-400'
       default:
-        return 'text-gray-400'
+        return 'text-gray-600 dark:text-gray-400'
     }
   }
 
@@ -103,9 +116,9 @@ export default function OrderList({ onUpdate }: OrderListProps) {
                 <p className="text-2xl font-bold gradient-text mb-2">
                   ${order.total.toLocaleString()}
                 </p>
-                <div className={`flex items-center gap-2 ${getStatusColor(order.status)}`}>
+                <div className={`flex items-center gap-2 justify-end ${getStatusColor(order.status)} font-semibold`}>
                   {getStatusIcon(order.status)}
-                  <span className="capitalize">{order.status}</span>
+                  <span>{getStatusText(order.status)}</span>
                 </div>
               </div>
             </div>
@@ -122,10 +135,11 @@ export default function OrderList({ onUpdate }: OrderListProps) {
             </div>
 
             <div className="flex gap-2 flex-wrap">
+              <label className="block text-sm font-semibold mb-2 w-full text-gray-900 dark:text-gray-100">Cambiar Estado:</label>
               <select
                 value={order.status}
                 onChange={(e) => updateOrderStatus(order.id, e.target.value)}
-                className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue"
+                className="px-4 py-2 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue text-gray-900 dark:text-gray-100 font-medium cursor-pointer min-w-[180px]"
               >
                 <option value="pending">Pendiente</option>
                 <option value="processing">En Proceso</option>
